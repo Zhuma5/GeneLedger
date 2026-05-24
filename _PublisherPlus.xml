@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <Excluded>
+    <exclude>About\SteamDescription.md</exclude>
+    <exclude>Source.zip</exclude>
+    <exclude>Source\MODINFO.md</exclude>
+    <exclude>Source\README.md</exclude>
+    <exclude>Source\MODINFO.md</exclude>
+    <exclude>Source\obj</exclude>
+    <exclude>Source_2.zip</exclude>
+    <exclude>Source_3.zip</exclude>
+    <exclude>Source_4.zip</exclude>
+    <exclude>Source_5.zip</exclude>
+    <exclude>Source_6.zip</exclude>
+  </Excluded>
+</Configuration>

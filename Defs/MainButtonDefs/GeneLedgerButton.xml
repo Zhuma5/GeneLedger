@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <MainButtonDef>
+    <defName>GeneLedger</defName>
+    <label>gene ledger</label>
+    <description>View a centralized ledger of all genetic material held by pawns and corpses on this map.</description>
+    <tabWindowClass>GeneLedger.MainTabWindow_GeneLedger</tabWindowClass>
+    <order>75</order>
+    <defaultHotKey>None</defaultHotKey>
+    <iconPath>UI/Buttons/MainButtons/GeneLedger</iconPath>
+    <minimized>true</minimized>
+  </MainButtonDef>
+
+</Defs>
