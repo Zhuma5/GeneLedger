@@ -97,14 +97,14 @@ namespace GeneLedger
         {
             "category:", "mod:", "xeno:", "c:", "m:", "a:"
         };
-        private static readonly string[] SuggestionDescriptions =
+        private static readonly string[] SuggestionDescriptionsKeys =
         {
-            "Filter by gene category",
-            "Filter by mod name",
-            "Filter by xenotype name",
-            "Filter by Complexity (e.g. c:<=3)",
-            "Filter by Metabolism (e.g. m:>0)",
-            "Filter by Archite cost (e.g. a:1)"
+            "GeneLedger_SuggestCategory",
+            "GeneLedger_SuggestMod",
+            "GeneLedger_SuggestXeno",
+            "GeneLedger_SuggestCpx",
+            "GeneLedger_SuggestMet",
+            "GeneLedger_SuggestArc"
         };
 
         public override Vector2 RequestedTabSize { get { return new Vector2(1010f, 684f); } }
@@ -138,8 +138,8 @@ namespace GeneLedger
         {
             // Title
             Text.Font = GameFont.Medium;
-            float titleW = Text.CalcSize("Gene Ledger").x;
-            Widgets.Label(new Rect(0f, r.y, titleW, r.height), "Gene Ledger");
+            float titleW = Text.CalcSize("GeneLedger_Title".Translate()).x;
+            Widgets.Label(new Rect(0f, r.y, titleW, r.height), "GeneLedger_Title".Translate());
             Text.Font = GameFont.Small;
 
             // Info button
@@ -184,7 +184,7 @@ namespace GeneLedger
             {
                 GUI.color = new Color(0.5f, 0.5f, 0.5f, 0.7f);
                 Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(searchRect.ContractedBy(8f, 0f), "Search genes... (Right-click to clear)");
+                Widgets.Label(searchRect.ContractedBy(8f, 0f), "GeneLedger_SearchPlaceholder".Translate());
                 Text.Anchor = TextAnchor.UpperLeft;
                 GUI.color = Color.white;
             }
@@ -193,7 +193,7 @@ namespace GeneLedger
 
             // ── Group toggle ──────────────────────────────────────────────────
             if (Widgets.ButtonText(new Rect(x, bar.y, groupW, bar.height),
-                _groupMode == GroupMode.ByCategory ? "Group: Category" : "Group: Origin"))
+                _groupMode == GroupMode.ByCategory ? (string)"GeneLedger_GroupCategory".Translate() : (string)"GeneLedger_GroupOrigin".Translate()))
             {
                 _groupMode = _groupMode == GroupMode.ByCategory ? GroupMode.ByOrigin : GroupMode.ByCategory;
                 SoundDefOf.Click.PlayOneShotOnCamera();
@@ -204,12 +204,12 @@ namespace GeneLedger
             string sortLbl;
             switch (_sortMode)
             {
-                case SortMode.Alphabetical: sortLbl = "Sort: Alphabetical"; break;
-                case SortMode.ComplexityHigh: sortLbl = "Sort: Complexity ↓"; break;
-                case SortMode.MetabolismHigh: sortLbl = "Sort: Metabolism ↓"; break;
-                case SortMode.MetabolismLow: sortLbl = "Sort: Metabolism ↑"; break;
-                case SortMode.ArchiteCost: sortLbl = "Sort: Archite Cost"; break;
-                default: sortLbl = "Sort"; break;
+                case SortMode.Alphabetical: sortLbl = "GeneLedger_SortAlphabetical".Translate(); break;
+                case SortMode.ComplexityHigh: sortLbl = "GeneLedger_SortComplexityHigh".Translate(); break;
+                case SortMode.MetabolismHigh: sortLbl = "GeneLedger_SortMetabolismHigh".Translate(); break;
+                case SortMode.MetabolismLow: sortLbl = "GeneLedger_SortMetabolismLow".Translate(); break;
+                case SortMode.ArchiteCost: sortLbl = "GeneLedger_SortArchiteCost".Translate(); break;
+                default: sortLbl = "GeneLedger_SortDefault".Translate(); break;
             }
             if (Widgets.ButtonText(new Rect(x, bar.y, sortW, bar.height), sortLbl))
             {
@@ -219,12 +219,12 @@ namespace GeneLedger
 
             // ── Refresh ──────────────────────────────────────────────────────
             Rect refreshRect = new Rect(bar.width - refreshW, bar.y, refreshW, bar.height);
-            if (Widgets.ButtonText(refreshRect, "↺ Refresh"))
+            if (Widgets.ButtonText(refreshRect, "GeneLedger_Refresh".Translate()))
             {
                 _lastCacheTick = -999;
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
-            TooltipHandler.TipRegion(refreshRect, "Force a new scan of all pawns and corpses on the map.\n\nThe ledger automatically refreshes every 15 seconds (when the ledger is open), but you can force it if a pawn just died or arrived.");
+            TooltipHandler.TipRegion(refreshRect, "GeneLedger_RefreshTooltip".Translate());
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -272,7 +272,7 @@ namespace GeneLedger
                 Widgets.Label(new Rect(rowRect.x + 6f, ry + 2f, 60f, rowH - 4f), SuggestionPrefixes[idx]);
 
                 GUI.color = new Color(0.7f, 0.7f, 0.7f);
-                Widgets.Label(new Rect(rowRect.x + 70f, ry + 2f, panelW - 76f, rowH - 4f), SuggestionDescriptions[idx]);
+                Widgets.Label(new Rect(rowRect.x + 70f, ry + 2f, panelW - 76f, rowH - 4f), SuggestionDescriptionsKeys[idx].Translate());
                 GUI.color = Color.white;
 
                 if (Widgets.ButtonInvisible(rowRect))
@@ -306,12 +306,12 @@ namespace GeneLedger
             Text.Font = GameFont.Tiny;
 
             float chipW = 12f;
-            string s1 = "Colonist";
-            string s2 = "Slave";
-            string s3 = "Prisoner";
-            string s4 = "Corpse";
-            string s5 = "Genepack";
-            string s6 = "Enemy";
+            string s1 = "GeneLedger_LegendColonist".Translate();
+            string s2 = "GeneLedger_LegendSlave".Translate();
+            string s3 = "GeneLedger_LegendPrisoner".Translate();
+            string s4 = "GeneLedger_LegendCorpse".Translate();
+            string s5 = "GeneLedger_LegendGenepack".Translate();
+            string s6 = "GeneLedger_LegendEnemy".Translate();
 
             float CalcW(string s) => chipW + 4f + Text.CalcSize(s).x + 12f;
             float totalW = CalcW(s1) + CalcW(s2) + CalcW(s3) + CalcW(s4) + CalcW(s5) + CalcW(s6);
@@ -387,8 +387,8 @@ namespace GeneLedger
             {
                 GUI.color = Color.gray;
                 Widgets.Label(area, _searchText.NullOrEmpty()
-                    ? "No genes found. Try enabling more source filters in the legend."
-                    : "No genes match the current search.");
+                    ? (string)"GeneLedger_NoGenesFoundSources".Translate()
+                    : (string)"GeneLedger_NoGenesFoundSearch".Translate());
                 GUI.color = Color.white;
                 return;
             }
@@ -484,7 +484,7 @@ namespace GeneLedger
             Func<string> extraTip = delegate
             {
                 string baseTip = BuildCarrierTooltip(cap);
-                string interactionHint = "\n\n" + "Right-click for options (Apply Ability, Go To)".Colorize(ColorLibrary.Grey);
+                string interactionHint = "\n\n" + "GeneLedger_RightClickHint".Translate().Colorize(ColorLibrary.Grey);
                 return baseTip + interactionHint;
             };
 
@@ -564,7 +564,7 @@ namespace GeneLedger
             foreach (var carrier in entry.Carriers)
             {
                 GeneCarrier cap = carrier;
-                string label = $"Go to {cap.Label}";
+                string label = "GeneLedger_GoTo".Translate(cap.Label);
                 if (cap.IsFrozen) label += " ❄";
                 if (cap.IsRotting) label += " ~";
 
@@ -584,7 +584,7 @@ namespace GeneLedger
 
             if (controllablePawns.Any())
             {
-                mainOptions.Add(new FloatMenuOption("Apply Ability...", () =>
+                mainOptions.Add(new FloatMenuOption("GeneLedger_ApplyAbility".Translate(), () =>
                 {
                     var actorOptions = new List<FloatMenuOption>();
                     foreach (Pawn actor in controllablePawns)
@@ -641,7 +641,7 @@ namespace GeneLedger
                                                 }
                                                 catch (Exception ex)
                                                 {
-                                                    Messages.Message("Failed to open ritual window. Check if a valid ritual spot or altar is available.", MessageTypeDefOf.RejectInput, false);
+                                                    Messages.Message("GeneLedger_RitualFailed".Translate(), MessageTypeDefOf.RejectInput, false);
                                                     Log.Warning("Gene Ledger: Exception in ConfirmationDialog for " + localAbility.def.defName + ": " + ex.Message);
                                                 }
                                             }));
@@ -661,7 +661,7 @@ namespace GeneLedger
                     if (actorOptions.Any())
                         Find.WindowStack.Add(new FloatMenu(actorOptions));
                     else
-                        Messages.Message("No controlled pawns have valid abilities for these targets.", MessageTypeDefOf.RejectInput, false);
+                        Messages.Message("GeneLedger_NoValidAbilities".Translate(), MessageTypeDefOf.RejectInput, false);
                 }));
             }
 
@@ -673,7 +673,7 @@ namespace GeneLedger
             var result = new List<KeyValuePair<string, List<GeneEntry>>>();
             if (mode == GroupMode.ByCategory)
             {
-                var byCategory = sorted.GroupBy(e => e.Def.displayCategory != null ? e.Def.displayCategory.label : "Other").OrderBy(g => g.Key);
+                var byCategory = sorted.GroupBy(e => e.Def.displayCategory != null ? e.Def.displayCategory.label : (string)"GeneLedger_GroupOther".Translate()).OrderBy(g => g.Key);
                 foreach (var g in byCategory) result.Add(new KeyValuePair<string, List<GeneEntry>>(g.Key, g.ToList()));
             }
             else
@@ -685,12 +685,12 @@ namespace GeneLedger
                 var packs = sorted.Where(e => !e.HasFreeColonist && !e.HasSlave && !e.HasPrisoner && !e.HasCorpse && e.HasGenepack).ToList();
                 var enemy = sorted.Where(e => !e.HasFreeColonist && !e.HasSlave && !e.HasPrisoner && !e.HasCorpse && !e.HasGenepack).ToList();
 
-                if (col.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("Colonists", col));
-                if (slv.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("Slaves", slv));
-                if (pri.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("Prisoners", pri));
-                if (corpse.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("Corpses", corpse));
-                if (packs.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("Genepacks", packs));
-                if (enemy.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("Enemies", enemy));
+                if (col.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("GeneLedger_GroupColonists".Translate(), col));
+                if (slv.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("GeneLedger_GroupSlaves".Translate(), slv));
+                if (pri.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("GeneLedger_GroupPrisoners".Translate(), pri));
+                if (corpse.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("GeneLedger_GroupCorpses".Translate(), corpse));
+                if (packs.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("GeneLedger_GroupGenepacks".Translate(), packs));
+                if (enemy.Count > 0) result.Add(new KeyValuePair<string, List<GeneEntry>>("GeneLedger_GroupEnemies".Translate(), enemy));
             }
             return result;
         }
@@ -745,7 +745,7 @@ namespace GeneLedger
                 CompRottable rot = corpse.TryGetComp<CompRottable>();
                 bool isFrozen = rot != null && rot.Stage == RotStage.Fresh && GenTemperature.RotRateAtTemperature(corpse.AmbientTemperature) < 0.001f;
                 bool isRotting = rot != null && rot.Stage == RotStage.Rotting;
-                AddCarrier(dict, corpse.InnerPawn.genes.GenesListForReading, corpse.InnerPawn.LabelShort + " (Corpse)", PawnOrigin.Corpse, corpse, isFrozen, isRotting);
+                AddCarrier(dict, corpse.InnerPawn.genes.GenesListForReading, "GeneLedger_LabelCorpse".Translate(corpse.InnerPawn.LabelShort), PawnOrigin.Corpse, corpse, isFrozen, isRotting);
             }
 
             // ── Genepacks: spawned on map ────────────────────────────────────────
@@ -753,7 +753,7 @@ namespace GeneLedger
             {
                 Genepack pack = thing as Genepack;
                 if (pack?.GeneSet == null) continue;
-                string label = pack.LabelNoCount + " (Genepack)";
+                string label = "GeneLedger_LabelGenepack".Translate(pack.LabelNoCount);
                 AddGenepackCarrier(dict, pack.GeneSet.GenesListForReading, label, pack);
             }
 
@@ -765,7 +765,7 @@ namespace GeneLedger
                 foreach (Genepack pack in container.ContainedGenepacks)
                 {
                     if (pack?.GeneSet == null) continue;
-                    string label = pack.LabelNoCount + " (" + building.LabelCap + ")";
+                    string label = "GeneLedger_LabelGeneBank".Translate(pack.LabelNoCount, building.LabelCap);
                     AddGenepackCarrier(dict, pack.GeneSet.GenesListForReading, label, building);
                 }
             }
@@ -776,7 +776,7 @@ namespace GeneLedger
                 if (pawn.genes == null || pawn.Dead || !pawn.Spawned) continue;
                 if (pawn.Faction == null || !pawn.Faction.HostileTo(Faction.OfPlayer)) continue;
                 if (pawn.RaceProps.Humanlike)
-                    AddCarrier(dict, pawn.genes.GenesListForReading, pawn.LabelShort + " (Enemy)", PawnOrigin.Enemy, pawn, false, false);
+                    AddCarrier(dict, pawn.genes.GenesListForReading, "GeneLedger_LabelEnemy".Translate(pawn.LabelShort), PawnOrigin.Enemy, pawn, false, false);
             }
 
             return dict.Values.ToList();
@@ -809,46 +809,46 @@ namespace GeneLedger
         private string GetSearchHelp()
         {
             System.Text.StringBuilder sb = new System.Text.StringBuilder();
-            sb.AppendLine("GENE LEDGER GUIDE".Colorize(ColoredText.TipSectionTitleColor));
+            sb.AppendLine("GeneLedger_Guide_Title".Translate().Colorize(ColoredText.TipSectionTitleColor));
             sb.AppendLine();
-            sb.AppendLine("SEARCH SYNTAX:".Colorize(ColorLibrary.Aqua));
-            sb.AppendLine("<color=#bbb>• Plain text matches label or category</color>");
-            sb.AppendLine("<color=#bbb>• category:[name] - filter by category</color>");
-            sb.AppendLine("<color=#bbb>• mod:[name] - filter by mod provider</color>");
-            sb.AppendLine("<color=#bbb>• xeno:[name] - filter by xenotype name</color>");
-            sb.AppendLine("<color=#bbb>• Metrics: c:<=3 (Cpx), m:>2 (Met), a:1 (Arc)</color>");
-            sb.AppendLine("<color=#bbb>• Logic: &, |, ! and parentheses</color>");
+            sb.AppendLine("GeneLedger_Guide_SearchSyntax".Translate().Colorize(ColorLibrary.Aqua));
+            sb.AppendLine("GeneLedger_Guide_SyntaxText1".Translate());
+            sb.AppendLine("GeneLedger_Guide_SyntaxText2".Translate());
+            sb.AppendLine("GeneLedger_Guide_SyntaxText3".Translate());
+            sb.AppendLine("GeneLedger_Guide_SyntaxText4".Translate());
+            sb.AppendLine("GeneLedger_Guide_SyntaxText5".Translate());
+            sb.AppendLine("GeneLedger_Guide_SyntaxText6".Translate());
             sb.AppendLine();
-            sb.AppendLine("SEARCH SUGGESTIONS:".Colorize(ColorLibrary.Aqua));
-            sb.AppendLine("<color=#bbb>• As you type, a suggestion panel appears</color>");
-            sb.AppendLine("<color=#bbb>• Click a suggestion to autocomplete the prefix</color>");
+            sb.AppendLine("GeneLedger_Guide_Suggestions".Translate().Colorize(ColorLibrary.Aqua));
+            sb.AppendLine("GeneLedger_Guide_SuggestionsText1".Translate());
+            sb.AppendLine("GeneLedger_Guide_SuggestionsText2".Translate());
             sb.AppendLine();
-            sb.AppendLine("COLORS & ICONS:".Colorize(ColorLibrary.Aqua));
-            sb.AppendLine("• " + "Cyan".Colorize(ColonistBorder) + ": Colonist carrier");
-            sb.AppendLine("• " + "Amber".Colorize(PrisonerSlaveBorder) + ": Slave or Prisoner");
-            sb.AppendLine("• " + "Gray".Colorize(CorpseBorder) + ": Corpse");
-            sb.AppendLine("• " + "Purple".Colorize(GenepackBorder) + ": Genepack (map or gene bank)");
-            sb.AppendLine("• " + "Red".Colorize(EnemyBorder) + ": Enemy pawn (toggle off by default)");
-            sb.AppendLine("• " + "❄ Frozen".Colorize(new Color(0.4f, 0.8f, 1f)) + ", " + "~ Rotting".Colorize(new Color(0.7f, 0.9f, 0.3f)));
+            sb.AppendLine("GeneLedger_Guide_ColorsIcons".Translate().Colorize(ColorLibrary.Aqua));
+            sb.AppendLine("GeneLedger_Guide_ColorsIconsText1".Translate());
+            sb.AppendLine("GeneLedger_Guide_ColorsIconsText2".Translate());
+            sb.AppendLine("GeneLedger_Guide_ColorsIconsText3".Translate());
+            sb.AppendLine("GeneLedger_Guide_ColorsIconsText4".Translate());
+            sb.AppendLine("GeneLedger_Guide_ColorsIconsText5".Translate());
+            sb.AppendLine("GeneLedger_Guide_ColorsIconsText6".Translate());
             sb.AppendLine();
-            sb.AppendLine("INTERACTION:".Colorize(ColorLibrary.Aqua));
-            sb.AppendLine("<color=#bbb>• Left-click: View info card</color>");
-            sb.AppendLine("<color=#bbb>• Right-click gene: Open context menu (Apply Ability, Go To)</color>");
-            sb.AppendLine("<color=#bbb>• Right-click search: Clear all text</color>");
-            sb.AppendLine("<color=#bbb>• Click Legend: Toggle visibility of that source (Enemy is off by default)</color>");
+            sb.AppendLine("GeneLedger_Guide_Interaction".Translate().Colorize(ColorLibrary.Aqua));
+            sb.AppendLine("GeneLedger_Guide_InteractionText1".Translate());
+            sb.AppendLine("GeneLedger_Guide_InteractionText2".Translate());
+            sb.AppendLine("GeneLedger_Guide_InteractionText3".Translate());
+            sb.AppendLine("GeneLedger_Guide_InteractionText4".Translate());
             return sb.ToString();
         }
 
         private static string BuildCarrierTooltip(GeneEntry entry)
         {
             System.Text.StringBuilder sb = new System.Text.StringBuilder();
-            sb.Append("Found in: ".Colorize(ColoredText.TipSectionTitleColor));
+            sb.Append("GeneLedger_TooltipFoundIn".Translate().Colorize(ColoredText.TipSectionTitleColor));
             sb.AppendLine(string.Join(", ", entry.Carriers.Select(c => c.Label).Distinct()));
             if (entry.Carriers.Any(c => c.IsFrozen || c.IsRotting))
             {
                 sb.AppendLine();
                 foreach (var c in entry.Carriers.Where(c => c.IsFrozen || c.IsRotting))
-                    sb.AppendLine("  " + c.Label + ": " + (c.IsFrozen ? "❄ Frozen" : "~ Rotting").Colorize(c.IsFrozen ? new Color(0.4f, 0.8f, 1f) : new Color(0.7f, 0.9f, 0.3f)));
+                    sb.AppendLine("  " + c.Label + ": " + (c.IsFrozen ? (string)"GeneLedger_Frozen".Translate() : (string)"GeneLedger_Rotting".Translate()).Colorize(c.IsFrozen ? new Color(0.4f, 0.8f, 1f) : new Color(0.7f, 0.9f, 0.3f)));
             }
             return sb.ToString().TrimEnd();
         }

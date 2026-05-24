@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Gene Ledger -->
+  <GeneLedger_Title>Gene Ledger</GeneLedger_Title>
+  <GeneLedger_SearchPlaceholder>Search genes... (Right-click to clear)</GeneLedger_SearchPlaceholder>
+  <GeneLedger_GroupCategory>Group: Category</GeneLedger_GroupCategory>
+  <GeneLedger_GroupOrigin>Group: Origin</GeneLedger_GroupOrigin>
+  
+  <GeneLedger_SortAlphabetical>Sort: Alphabetical</GeneLedger_SortAlphabetical>
+  <GeneLedger_SortComplexityHigh>Sort: Complexity ↓</GeneLedger_SortComplexityHigh>
+  <GeneLedger_SortMetabolismHigh>Sort: Metabolism ↓</GeneLedger_SortMetabolismHigh>
+  <GeneLedger_SortMetabolismLow>Sort: Metabolism ↑</GeneLedger_SortMetabolismLow>
+  <GeneLedger_SortArchiteCost>Sort: Archite Cost</GeneLedger_SortArchiteCost>
+  <GeneLedger_SortDefault>Sort</GeneLedger_SortDefault>
+  
+  <GeneLedger_Refresh>↺ Refresh</GeneLedger_Refresh>
+  <GeneLedger_RefreshTooltip>Force a new scan of all pawns and corpses on the map.\n\nThe ledger automatically refreshes every 15 seconds (when the ledger is open), but you can force it if a pawn just died or arrived.</GeneLedger_RefreshTooltip>
+
+  <GeneLedger_SuggestCategory>Filter by gene category</GeneLedger_SuggestCategory>
+  <GeneLedger_SuggestMod>Filter by mod name</GeneLedger_SuggestMod>
+  <GeneLedger_SuggestXeno>Filter by xenotype name</GeneLedger_SuggestXeno>
+  <GeneLedger_SuggestCpx>Filter by Complexity (e.g. c:&lt;=3)</GeneLedger_SuggestCpx>
+  <GeneLedger_SuggestMet>Filter by Metabolism (e.g. m:>0)</GeneLedger_SuggestMet>
+  <GeneLedger_SuggestArc>Filter by Archite cost (e.g. a:1)</GeneLedger_SuggestArc>
+
+  <GeneLedger_LegendColonist>Colonist</GeneLedger_LegendColonist>
+  <GeneLedger_LegendSlave>Slave</GeneLedger_LegendSlave>
+  <GeneLedger_LegendPrisoner>Prisoner</GeneLedger_LegendPrisoner>
+  <GeneLedger_LegendCorpse>Corpse</GeneLedger_LegendCorpse>
+  <GeneLedger_LegendGenepack>Genepack</GeneLedger_LegendGenepack>
+  <GeneLedger_LegendEnemy>Enemy</GeneLedger_LegendEnemy>
+
+  <GeneLedger_GroupOther>Other</GeneLedger_GroupOther>
+  <GeneLedger_GroupColonists>Colonists</GeneLedger_GroupColonists>
+  <GeneLedger_GroupSlaves>Slaves</GeneLedger_GroupSlaves>
+  <GeneLedger_GroupPrisoners>Prisoners</GeneLedger_GroupPrisoners>
+  <GeneLedger_GroupCorpses>Corpses</GeneLedger_GroupCorpses>
+  <GeneLedger_GroupGenepacks>Genepacks</GeneLedger_GroupGenepacks>
+  <GeneLedger_GroupEnemies>Enemies</GeneLedger_GroupEnemies>
+
+  <GeneLedger_NoGenesFoundSources>No genes found. Try enabling more source filters in the legend.</GeneLedger_NoGenesFoundSources>
+  <GeneLedger_NoGenesFoundSearch>No genes match the current search.</GeneLedger_NoGenesFoundSearch>
+
+  <GeneLedger_GoTo>Go to {0}</GeneLedger_GoTo>
+  <GeneLedger_ApplyAbility>Apply Ability...</GeneLedger_ApplyAbility>
+  <GeneLedger_NoValidAbilities>No controlled pawns have valid abilities for these targets.</GeneLedger_NoValidAbilities>
+  <GeneLedger_RitualFailed>Failed to open ritual window. Check if a valid ritual spot or altar is available.</GeneLedger_RitualFailed>
+  <GeneLedger_RightClickHint>Right-click for options (Apply Ability, Go To)</GeneLedger_RightClickHint>
+
+  <GeneLedger_Frozen>❄ Frozen</GeneLedger_Frozen>
+  <GeneLedger_Rotting>~ Rotting</GeneLedger_Rotting>
+
+  <GeneLedger_LabelCorpse>{0} (Corpse)</GeneLedger_LabelCorpse>
+  <GeneLedger_LabelGenepack>{0} (Genepack)</GeneLedger_LabelGenepack>
+  <GeneLedger_LabelGeneBank>{0} ({1})</GeneLedger_LabelGeneBank>
+  <GeneLedger_LabelEnemy>{0} (Enemy)</GeneLedger_LabelEnemy>
+
+  <GeneLedger_Guide_Title>GENE LEDGER GUIDE</GeneLedger_Guide_Title>
+  <GeneLedger_Guide_SearchSyntax>SEARCH SYNTAX:</GeneLedger_Guide_SearchSyntax>
+  <GeneLedger_Guide_SyntaxText1>&lt;color=#bbb>• Plain text matches label or category&lt;/color></GeneLedger_Guide_SyntaxText1>
+  <GeneLedger_Guide_SyntaxText2>&lt;color=#bbb>• category:[name] - filter by category&lt;/color></GeneLedger_Guide_SyntaxText2>
+  <GeneLedger_Guide_SyntaxText3>&lt;color=#bbb>• mod:[name] - filter by mod provider&lt;/color></GeneLedger_Guide_SyntaxText3>
+  <GeneLedger_Guide_SyntaxText4>&lt;color=#bbb>• xeno:[name] - filter by xenotype name&lt;/color></GeneLedger_Guide_SyntaxText4>
+  <GeneLedger_Guide_SyntaxText5>&lt;color=#bbb>• Metrics: c:&lt;=3 (Cpx), m:>2 (Met), a:1 (Arc)&lt;/color></GeneLedger_Guide_SyntaxText5>
+  <GeneLedger_Guide_SyntaxText6>&lt;color=#bbb>• Logic: &amp;amp;, |, ! and parentheses&lt;/color></GeneLedger_Guide_SyntaxText6>
+  
+  <GeneLedger_Guide_Suggestions>SEARCH SUGGESTIONS:</GeneLedger_Guide_Suggestions>
+  <GeneLedger_Guide_SuggestionsText1>&lt;color=#bbb>• As you type, a suggestion panel appears&lt;/color></GeneLedger_Guide_SuggestionsText1>
+  <GeneLedger_Guide_SuggestionsText2>&lt;color=#bbb>• Click a suggestion to autocomplete the prefix&lt;/color></GeneLedger_Guide_SuggestionsText2>
+  
+  <GeneLedger_Guide_ColorsIcons>COLORS &amp;amp; ICONS:</GeneLedger_Guide_ColorsIcons>
+  <GeneLedger_Guide_ColorsIconsText1>• &lt;color=#33A6FF>Cyan&lt;/color>: Colonist carrier</GeneLedger_Guide_ColorsIconsText1>
+  <GeneLedger_Guide_ColorsIconsText2>• &lt;color=#FFCC26>Amber&lt;/color>: Slave or Prisoner</GeneLedger_Guide_ColorsIconsText2>
+  <GeneLedger_Guide_ColorsIconsText3>• &lt;color=#8C8C8C>Gray&lt;/color>: Corpse</GeneLedger_Guide_ColorsIconsText3>
+  <GeneLedger_Guide_ColorsIconsText4>• &lt;color=#B259FF>Purple&lt;/color>: Genepack (map or gene bank)</GeneLedger_Guide_ColorsIconsText4>
+  <GeneLedger_Guide_ColorsIconsText5>• &lt;color=#FF4040>Red&lt;/color>: Enemy pawn (toggle off by default)</GeneLedger_Guide_ColorsIconsText5>
+  <GeneLedger_Guide_ColorsIconsText6>• &lt;color=#66CCFF>❄ Frozen&lt;/color>, &lt;color=#B2E54C>~ Rotting&lt;/color></GeneLedger_Guide_ColorsIconsText6>
+
+  <GeneLedger_Guide_Interaction>INTERACTION:</GeneLedger_Guide_Interaction>
+  <GeneLedger_Guide_InteractionText1>&lt;color=#bbb>• Left-click: View info card&lt;/color></GeneLedger_Guide_InteractionText1>
+  <GeneLedger_Guide_InteractionText2>&lt;color=#bbb>• Right-click gene: Open context menu (Apply Ability, Go To)&lt;/color></GeneLedger_Guide_InteractionText2>
+  <GeneLedger_Guide_InteractionText3>&lt;color=#bbb>• Right-click search: Clear all text&lt;/color></GeneLedger_Guide_InteractionText3>
+  <GeneLedger_Guide_InteractionText4>&lt;color=#bbb>• Click Legend: Toggle visibility of that source (Enemy is off by default)&lt;/color></GeneLedger_Guide_InteractionText4>
+
+  <GeneLedger_TooltipFoundIn>Found in: </GeneLedger_TooltipFoundIn>
+
+</LanguageData>

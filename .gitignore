@@ -1,4 +1,4 @@
 *.zip
 Source/obj/
-*.md
+Source/*.md
 PublisherPlus.xml

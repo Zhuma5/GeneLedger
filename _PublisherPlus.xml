@@ -4,8 +4,7 @@
     <exclude>About\SteamDescription.md</exclude>
     <exclude>Source.zip</exclude>
     <exclude>Source\MODINFO.md</exclude>
-    <exclude>Source\README.md</exclude>
-    <exclude>Source\MODINFO.md</exclude>
+    <exclude>Source\AI_README.md</exclude>
     <exclude>Source\obj</exclude>
     <exclude>Source_2.zip</exclude>
     <exclude>Source_3.zip</exclude>
